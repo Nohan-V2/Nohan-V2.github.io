@@ -16,7 +16,7 @@ export const site = {
 
 export const links = {
   github: "https://github.com/Nohan-V2",
-  linkedin: "https://www.linkedin.com/in/nolann-seck-727873398/",
+  linkedin: "https://www.linkedin.com/in/nolann-seck/",
   cv: "/cv-nolann-seck.pdf",
 } as const;
 
