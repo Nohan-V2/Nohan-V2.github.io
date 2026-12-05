@@ -31,27 +31,27 @@ Prérequis : Node.js 22.12 ou plus récent.
 | ---------------------------------------------------- | ------------------------------------------ |
 | Nom, description SEO, email, liens GitHub / LinkedIn | `src/data/site.ts`                         |
 | Menu, chiffres sous le hero, mots du bandeau         | `src/data/site.ts`                         |
-| Projets (textes, tags, liens, captures)              | `src/data/projects.ts`                     |
+| Projets (textes, tags, liens, captures, alt)         | `src/data/projects.ts`                     |
 | Compétences de la section « Mes outils »             | `src/data/stack.ts`                        |
 | Textes « À propos » et centres d'intérêt             | `src/data/about.ts`                        |
 | Titre et texte d'accroche du hero                    | `src/components/Hero.astro`                |
 | Couleurs, polices, espacements globaux               | `src/styles/global.css` (variables `:root`) |
 | CV                                                   | remplacer `public/cv-nolann-seck.pdf`      |
 
-### Ajouter une capture de projet
+### Ajouter ou changer une capture de projet
 
 1. Déposez l'image (PNG ou JPG, idéalement 1600 px de large) dans `src/assets/projects/`.
-2. Dans `src/data/projects.ts`, importez-la et renseignez `image` et `imageAlt` sur le projet :
+2. Dans `src/data/projects.ts`, importez-la et renseignez `image` et `alt` sur le projet :
 
    ```ts
-   import valorouletteShot from "../assets/projects/valoroulette.png";
+   import monProjetImg from "../assets/projects/mon-projet.png";
    // …
-   image: valorouletteShot,
-   imageAlt: "Page d'accueil de Valoroulette avec la roue de tirage",
+   image: monProjetImg,
+   alt: "Description de ce que montre la capture",
    ```
 
-Astro la convertit automatiquement en WebP et en plusieurs tailles. Pour Valoroulette, la capture
-remplace le visuel « roue ».
+Astro la convertit automatiquement en WebP et en plusieurs tailles. La photo de la section
+« À propos » est `src/assets/photo-nolann.jpg`.
 
 ### Ajouter un kanji
 
@@ -63,7 +63,7 @@ caractère japonais dans `src/`, lancez `npm run font:jp` pour régénérer
 
 ```
 src/
-├── assets/          # police japonaise réduite, captures de projets
+├── assets/          # police japonaise réduite, photo, captures de projets
 ├── components/      # Nav, Hero, Marquee, FeaturedProject, ProjectCard, Stack, About, Contact, Footer
 ├── data/            # contenus modifiables (site, projets, stack, à propos)
 ├── layouts/         # BaseLayout : <head>, SEO, JSON-LD, scripts inline

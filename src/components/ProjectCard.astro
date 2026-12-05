@@ -7,55 +7,71 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const liveLabel = project.liveLabel ?? "Démo";
 ---
 
 <article class="card project">
-  {
-    project.image && (
-      <Image
-        src={project.image}
-        alt={project.imageAlt ?? `Capture d'écran de ${project.title}`}
-        widths={[400, 600, 800]}
-        sizes="(max-width: 700px) 100vw, 580px"
-        class="shot"
-      />
-    )
-  }
-  <div class="head mono">
-    <span>{project.number}</span>
-    <span class="jp-label" aria-hidden="true">{project.kanji}</span>
+  <div class="media">
+    <Image
+      src={project.image}
+      alt={project.alt}
+      width={720}
+      widths={[360, 540, 720, 1080]}
+      quality={70}
+      sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1150px) 50vw, 370px"
+      loading="lazy"
+      class="shot"
+    />
   </div>
-  <h3>{project.title}</h3>
-  <p class="description">{project.description}</p>
-  <ul class="tags mono" aria-label="Technologies">
-    {project.tags.map((tag) => <li class="tag">{tag}</li>)}
-  </ul>
-  <div class="links mono">
-    <a href={project.live} target="_blank" rel="noopener">
-      Démo ↗<span class="visually-hidden"> de {project.title} (nouvel onglet)</span>
-    </a>
-    <a href={project.code} target="_blank" rel="noopener">
-      Code ↗<span class="visually-hidden"> de {project.title} (nouvel onglet)</span>
-    </a>
+  <div class="body">
+    <div class="head mono">
+      <span>{project.number}</span>
+      <span aria-hidden="true">{project.kanji}</span>
+    </div>
+    <h3>{project.title}</h3>
+    <p class="description">{project.description}</p>
+    <ul class="tags mono" aria-label="Technologies">
+      {project.tags.map((tag) => <li class="tag">{tag}</li>)}
+    </ul>
+    <div class="links mono">
+      <a href={project.live} target="_blank" rel="noopener">
+        {liveLabel} ↗<span class="visually-hidden"> {project.title} (nouvel onglet)</span>
+      </a>
+      <a href={project.code} target="_blank" rel="noopener">
+        Code ↗<span class="visually-hidden"> de {project.title} (nouvel onglet)</span>
+      </a>
+    </div>
   </div>
 </article>
 
 <style>
   .project {
     height: 100%;
-    padding: 28px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    min-height: 280px;
+    overflow: hidden;
+  }
+
+  .media {
+    aspect-ratio: 16 / 9;
+    background: var(--color-surface-alt);
+    border-bottom: 1px solid var(--color-border);
+    overflow: hidden;
   }
 
   .shot {
     width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
+    height: 100%;
     object-fit: cover;
-    border: 1px solid var(--color-border);
+    object-position: center top;
+  }
+
+  .body {
+    flex-grow: 1;
+    padding: 24px 26px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
   }
 
   .head {
@@ -68,7 +84,7 @@ const { project } = Astro.props;
   h3 {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 26px;
+    font-size: 24px;
     letter-spacing: -0.02em;
   }
 
@@ -92,6 +108,7 @@ const { project } = Astro.props;
 
   .links {
     margin-top: auto;
+    padding-top: 4px;
     display: flex;
     gap: 18px;
     font-size: 13px;
@@ -103,8 +120,8 @@ const { project } = Astro.props;
   }
 
   @media (max-width: 640px) {
-    .project {
-      padding: 24px;
+    .body {
+      padding: 20px 22px 22px;
     }
   }
 </style>
