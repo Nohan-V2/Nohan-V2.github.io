@@ -42,7 +42,7 @@ export const featuredProject: FeaturedProject = {
   challenge:
     "Le référencement naturel : rendre visible sur Google un petit site face aux gros sites Valorant. Un chantier que je continue d'améliorer.",
   tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "SEO"],
-  live: "https://valoroulette-six.vercel.app/",
+  live: "https://nohan-v2.github.io/Valoroulette/",
   code: "https://github.com/Nohan-V2/Valoroulette",
   image: valorouletteImg,
   alt: "Interface de Valoroulette : grille d'agents Valorant, filtres par rôle et bouton Roll",
