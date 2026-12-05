@@ -32,6 +32,7 @@ dist/
 build/
 out/
 .next/
+.astro/
 
 # Dependency directories
 bower_components/

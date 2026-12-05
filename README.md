@@ -1,70 +1,80 @@
-# Portfolio Nohan – Next.js
+# Portfolio — Nolann Seck
 
-Ce dépôt contient la version Next.js du portfolio de Nohan (app router). Le projet met en avant l’intégration Tailwind CSS v4, l’animation GSAP pour la section Hero et l’envoi d’e-mails via EmailJS.
+Portfolio de Nolann Seck, développeur web & web mobile en formation à EDEN School,
+en recherche d'alternance / de stage en Île-de-France.
 
-## Stack principale
+**En ligne :** https://nohan-v2.github.io
 
-- [Next.js 15](https://nextjs.org/) (App Router)
-- [React 19](https://react.dev/)
-- [Tailwind CSS v4](https://tailwindcss.com/) via la nouvelle API PostCSS
-- [GSAP](https://gsap.com/) pour les animations
-- [EmailJS Browser SDK](https://www.emailjs.com/)
+- [Astro](https://astro.build) + TypeScript, CSS natif, aucun framework UI.
+- Zéro JavaScript côté client hormis deux petits scripts inline (bouton « Copier l'adresse »,
+  apparitions au scroll).
+- SEO : meta, Open Graph / Twitter Card, JSON-LD `Person`, sitemap, `robots.txt`.
+- Polices auto-hébergées (`@fontsource`) ; Noto Sans JP réduite aux seuls kanji utilisés.
+- Déploiement automatique sur GitHub Pages à chaque push sur `main`.
 
-## Prérequis
+## Commandes
 
-- Node.js 18.18+ ou 20+
-- npm (ou pnpm / yarn, à adapter aux exemples)
+Prérequis : Node.js 22.12 ou plus récent.
 
-## Installation & scripts
+| Commande          | Rôle                                                                 |
+| ----------------- | -------------------------------------------------------------------- |
+| `npm install`     | Installe les dépendances                                             |
+| `npm run dev`     | Serveur de développement sur http://localhost:4321                   |
+| `npm run build`   | Vérifie les types (`astro check`) puis génère le site dans `dist/`   |
+| `npm run preview` | Sert le build de production en local                                 |
+| `npm run font:jp` | Régénère la police japonaise après l'ajout d'un nouveau kanji        |
+| `npm run images`  | Régénère l'image Open Graph et les favicons PNG (nécessite Chrome)   |
 
-```bash
-npm install            # Installe les dépendances
-npm run dev            # Démarre le serveur de dev avec Turbopack
-npm run build          # Génère le build de production
-npm run start          # Lance le serveur de production après build
-npm run lint           # Vérifie la qualité du code avec ESLint
+## Où modifier quoi
+
+| Je veux changer…                                     | Fichier                                    |
+| ---------------------------------------------------- | ------------------------------------------ |
+| Nom, description SEO, email, liens GitHub / LinkedIn | `src/data/site.ts`                         |
+| Menu, chiffres sous le hero, mots du bandeau         | `src/data/site.ts`                         |
+| Projets (textes, tags, liens, captures)              | `src/data/projects.ts`                     |
+| Compétences de la section « Mes outils »             | `src/data/stack.ts`                        |
+| Textes « À propos » et centres d'intérêt             | `src/data/about.ts`                        |
+| Titre et texte d'accroche du hero                    | `src/components/Hero.astro`                |
+| Couleurs, polices, espacements globaux               | `src/styles/global.css` (variables `:root`) |
+| CV                                                   | remplacer `public/cv-nolann-seck.pdf`      |
+
+### Ajouter une capture de projet
+
+1. Déposez l'image (PNG ou JPG, idéalement 1600 px de large) dans `src/assets/projects/`.
+2. Dans `src/data/projects.ts`, importez-la et renseignez `image` et `imageAlt` sur le projet :
+
+   ```ts
+   import valorouletteShot from "../assets/projects/valoroulette.png";
+   // …
+   image: valorouletteShot,
+   imageAlt: "Page d'accueil de Valoroulette avec la roue de tirage",
+   ```
+
+Astro la convertit automatiquement en WebP et en plusieurs tailles. Pour Valoroulette, la capture
+remplace le visuel « roue ».
+
+### Ajouter un kanji
+
+Les kanji décoratifs utilisent une version réduite de Noto Sans JP. Après avoir ajouté un nouveau
+caractère japonais dans `src/`, lancez `npm run font:jp` pour régénérer
+`src/assets/fonts/noto-sans-jp-900-subset.woff2`.
+
+## Structure
+
 ```
-
-Le script `npm run dev` est configuré avec l’option `--turbopack` pour profiter du nouveau bundler de Next.js.
-
-## Variables d’environnement
-
-L’application utilise EmailJS côté client. Crée un fichier `.env.local` (non versionné) à la racine :
-
-```env
-NEXT_PUBLIC_EMAILJS_SERVICE_ID=...
-NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=...
-NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=...
+src/
+├── assets/          # police japonaise réduite, captures de projets
+├── components/      # Nav, Hero, Marquee, FeaturedProject, ProjectCard, Stack, About, Contact, Footer
+├── data/            # contenus modifiables (site, projets, stack, à propos)
+├── layouts/         # BaseLayout : <head>, SEO, JSON-LD, scripts inline
+├── pages/           # index.astro
+└── styles/          # global.css : design tokens et styles partagés
+public/              # CV, favicons, image Open Graph, robots.txt
+scripts/             # génération de la police japonaise et des images
 ```
-
-Ne commit jamais de secrets : `.env*` est déjà ignoré dans `.gitignore`.
-
-## Structure du projet
-
-```
-app/
-  layout.jsx        # Layout racine + métadonnées
-  page.jsx          # Page principale assemblant les sections
-  globals.css       # Styles globaux + Tailwind
-src/components/     # Header, Hero, Skills, Projects, Contact
-public/             # Assets statiques
-```
-
-Le répertoire `.next/` est généré automatiquement (build cache) et ne doit pas être versionné.
-
-## Qualité & linting
-
-La configuration ESLint (`eslint.config.js`) s’appuie sur `eslint-config-next`, `@eslint/js` et `eslint-plugin-react-hooks`. Lance `npm run lint` avant chaque commit pour éviter les régressions.
 
 ## Déploiement
 
-1. Construis l’app : `npm run build`
-2. Lance un serveur local pour vérifier : `npm run start`
-3. Déploie sur la plateforme de ton choix (Vercel recommandé pour Next.js). Pense à définir les variables d’environnement dans le dashboard du fournisseur.
-
-## Notes supplémentaires
-
-- Les assets ou caches générés (`.next/`, `node_modules/`, build output) restent ignorés dans Git.
-- Pour regénérer un cache propre, supprime `.next/` puis relance `npm run dev`.
-
-Bon développement !
+Le workflow `.github/workflows/deploy.yml` (action officielle `withastro/action`) construit et publie
+le site à chaque push sur `main`. Dans **Settings → Pages** du dépôt, la source doit être
+**GitHub Actions**.

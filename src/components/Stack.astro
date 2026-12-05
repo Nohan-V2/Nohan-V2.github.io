@@ -1,0 +1,101 @@
+---
+import { stack } from "../data/stack";
+---
+
+<section id="stack" class="container stack" aria-labelledby="stack-title">
+  <div class="intro" data-reveal>
+    <p class="eyebrow">第02章 — Stack</p>
+    <h2 id="stack-title" class="section-title">Mes outils</h2>
+    <p class="lead">Du front au back : ce que j'utilise au quotidien dans mes projets et en formation.</p>
+  </div>
+
+  <div class="groups">
+    {
+      stack.map((group, index) => (
+        <div class:list={["group", { "group--accent": index === 0 }]} data-reveal>
+          <h3 class="label mono">{group.label}</h3>
+          <ul class="chips">
+            {group.items.map((item) => (
+              <li class="chip">{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .stack {
+    padding-top: 100px;
+    padding-bottom: 100px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+  }
+
+  .intro {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .lead {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  .groups {
+    flex: 2 1 560px;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 20px;
+  }
+
+  .group {
+    border-top: 2px solid var(--color-text);
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .group--accent {
+    border-top-color: var(--color-accent);
+  }
+
+  .label {
+    font-size: 12px;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--color-text-dim);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .chip {
+    padding: 8px 14px;
+    border: 1px solid var(--color-border-chip);
+    transition: border-color 0.2s ease;
+  }
+
+  .chip:hover {
+    border-color: var(--color-text);
+  }
+
+  @media (max-width: 640px) {
+    .stack {
+      padding-top: 72px;
+      padding-bottom: 72px;
+    }
+  }
+</style>

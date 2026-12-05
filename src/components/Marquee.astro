@@ -1,0 +1,68 @@
+---
+import { marquee } from "../data/site";
+
+// Deux séquences identiques : l'animation translate de -50 % pour boucler sans saut.
+const sequence = [...marquee, ...marquee];
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    {
+      [0, 1].map(() => (
+        <span class="group">
+          {sequence.map((word) => (
+            <span class="item">
+              {word} <span class="star">✦</span>
+            </span>
+          ))}
+        </span>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .marquee {
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-accent);
+    color: var(--color-bg);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 14px 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+
+  .track {
+    display: flex;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+  }
+
+  .group {
+    display: flex;
+  }
+
+  .item {
+    padding-left: 12px;
+  }
+
+  .star {
+    padding-left: 8px;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      animation: none;
+    }
+  }
+</style>

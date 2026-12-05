@@ -1,0 +1,170 @@
+---
+import { facts } from "../data/site";
+---
+
+<section id="top" class="container hero" aria-labelledby="hero-title">
+  <div class="ghost jp" aria-hidden="true">開発者</div>
+
+  <div class="intro">
+    <p class="status mono">
+      <span class="dot" aria-hidden="true"></span>
+      En recherche d'alternance &amp; de stage — Île-de-France
+    </p>
+    <h1 id="hero-title">
+      Je code des sites<br />qui ont du <span class="accent">caractère</span>.
+    </h1>
+    <p class="lead">
+      Nolann Seck, développeur web &amp; web mobile en formation à EDEN School. J'ai déjà conçu,
+      développé et mis en ligne trois applications web, de l'interface en React / Next.js à
+      l'exploitation d'API REST, et je travaille aussi côté serveur avec PHP / Laravel et SQL — avec
+      un peu de jeu vidéo, de dessin et de culture japonaise dans chaque pixel.
+    </p>
+    <div class="actions">
+      <a href="#projets" class="btn btn--primary">
+        Voir mes projets
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6"></path>
+        </svg>
+      </a>
+      <a href="#contact" class="btn">Me contacter</a>
+    </div>
+  </div>
+
+  <dl class="facts mono" data-reveal>
+    {
+      facts.map((fact) => (
+        <div class="fact">
+          <dt>{fact.label}</dt>
+          <dd>{fact.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-top: 96px;
+    padding-bottom: 80px;
+  }
+
+  .ghost {
+    position: absolute;
+    right: 24px;
+    top: 72px;
+    writing-mode: vertical-rl;
+    font-size: 120px;
+    line-height: 1;
+    color: var(--color-ghost);
+    letter-spacing: 0.05em;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .intro {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .status {
+    display: inline-flex;
+    align-self: flex-start;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 14px;
+    border: 1px solid var(--color-border-pill);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--color-text-soft);
+  }
+
+  .dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-success);
+    box-shadow: 0 0 0 4px rgba(61, 220, 132, 0.18);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(56px, 9vw, 132px);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    max-width: 1000px;
+  }
+
+  .accent {
+    color: var(--color-accent);
+  }
+
+  .lead {
+    max-width: 620px;
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .facts {
+    margin: 88px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    border-top: 1px solid var(--color-line);
+    font-size: 13px;
+    color: var(--color-text-dim);
+  }
+
+  .fact {
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--color-text);
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding-top: 64px;
+      padding-bottom: 56px;
+    }
+
+    .ghost {
+      right: 8px;
+      top: 48px;
+      font-size: 72px;
+    }
+
+    .status {
+      font-size: 12px;
+      border-radius: 20px;
+    }
+
+    .lead {
+      font-size: 18px;
+    }
+
+    .facts {
+      margin-top: 56px;
+    }
+
+    .fact {
+      padding: 14px 0;
+    }
+  }
+</style>
