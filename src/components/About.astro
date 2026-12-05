@@ -1,11 +1,24 @@
 ---
+import { Image } from "astro:assets";
 import { aboutParagraphs, interests } from "../data/about";
+import photo from "../assets/photo-nolann.jpg";
 ---
 
 <section id="apropos" class="about light" aria-labelledby="about-title">
   <div class="container inner">
     <div class="text" data-reveal>
-      <p class="eyebrow">第03章 — À propos</p>
+      <div class="intro">
+        <Image
+          src={photo}
+          alt="Portrait de Nolann Seck"
+          width={88}
+          height={88}
+          densities={[1, 2]}
+          loading="lazy"
+          class="photo"
+        />
+        <p class="eyebrow">第03章 — À propos</p>
+      </div>
       <h2 id="about-title" class="section-title">Développeur d'abord.<br />Curieux tout le temps.</h2>
       {aboutParagraphs.map((paragraph) => <p class="paragraph">{paragraph}</p>)}
     </div>
@@ -48,6 +61,20 @@ import { aboutParagraphs, interests } from "../data/about";
     display: flex;
     flex-direction: column;
     gap: 24px;
+  }
+
+  .intro {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .photo {
+    flex: none;
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+    border: 2px solid var(--color-light-text);
   }
 
   .eyebrow {
