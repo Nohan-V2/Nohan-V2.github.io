@@ -1,0 +1,255 @@
+---
+import { Image } from "astro:assets";
+import type { FeaturedProject } from "../data/projects";
+
+interface Props {
+  project: FeaturedProject;
+}
+
+const { project } = Astro.props;
+---
+
+<article class="card featured" aria-labelledby="featured-title">
+  <div class="visual">
+    {
+      project.image ? (
+        <Image
+          src={project.image}
+          alt={project.imageAlt ?? `Capture d'écran de ${project.title}`}
+          widths={[560, 840, 1120]}
+          sizes="(max-width: 1000px) 100vw, 560px"
+          class="shot"
+        />
+      ) : (
+        <>
+          {/* Visuel « roue » en attendant la capture du projet. */}
+          <div class="wheel" aria-hidden="true">
+            <div class="hub">SPIN</div>
+            <div class="pointer" />
+          </div>
+          <span class="domain mono">{project.domain}</span>
+        </>
+      )
+    }
+  </div>
+
+  <div class="body">
+    <div class="meta mono">
+      <span class="badge">PROJET PHARE</span>
+      <span class="category">{project.category}</span>
+    </div>
+    <h3 id="featured-title">{project.title}</h3>
+    <p class="description">{project.description}</p>
+    <div class="challenge">
+      <span class="challenge-label mono">LE DÉFI</span>
+      <p>{project.challenge}</p>
+    </div>
+    <ul class="tags mono" aria-label="Technologies">
+      {project.tags.map((tag) => <li class="tag">{tag}</li>)}
+    </ul>
+    <div class="links">
+      <a href={project.live} target="_blank" rel="noopener" class="link link--accent">
+        Voir le site ↗<span class="visually-hidden"> (nouvel onglet)</span>
+      </a>
+      <a href={project.code} target="_blank" rel="noopener" class="link">
+        Code source ↗<span class="visually-hidden"> de {project.title} (nouvel onglet)</span>
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .featured {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .visual {
+    flex: 1 1 520px;
+    min-width: 0;
+    min-height: 380px;
+    background: var(--color-surface-alt);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--color-border);
+    overflow: hidden;
+  }
+
+  .shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .wheel {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 2px solid var(--color-border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: conic-gradient(
+      from 0deg,
+      #ff4d2e 0 45deg,
+      #1f1f26 45deg 90deg,
+      #2b2b33 90deg 135deg,
+      #1f1f26 135deg 180deg,
+      #2b2b33 180deg 225deg,
+      #1f1f26 225deg 270deg,
+      #2b2b33 270deg 315deg,
+      #1f1f26 315deg 360deg
+    );
+  }
+
+  .hub {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: var(--color-bg);
+    border: 2px solid var(--color-border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .pointer {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    margin-left: -10px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 22px solid var(--color-text);
+  }
+
+  .domain {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    font-size: 12px;
+    color: var(--color-text-dim);
+  }
+
+  .body {
+    flex: 1 1 420px;
+    min-width: 0;
+    padding: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+  }
+
+  .badge {
+    padding: 4px 10px;
+    background: var(--color-accent);
+    color: var(--color-bg);
+    font-weight: 500;
+  }
+
+  .category {
+    color: var(--color-text-dim);
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 48px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .description {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--color-text-muted);
+  }
+
+  .challenge {
+    border-left: 2px solid var(--color-accent);
+    padding: 4px 0 4px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .challenge-label {
+    font-size: 12px;
+    color: var(--color-text-dim);
+  }
+
+  .challenge p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--color-text-soft);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: auto;
+    font-weight: 600;
+  }
+
+  .link {
+    border-bottom: 1px solid var(--color-border-strong);
+    padding-bottom: 3px;
+  }
+
+  .link--accent {
+    border-bottom-color: var(--color-accent);
+  }
+
+  /* Visuel et texte empilés : la bordure passe en bas. */
+  @media (max-width: 1000px) {
+    .visual {
+      border-right: 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .visual {
+      min-height: 320px;
+    }
+
+    .wheel {
+      width: 220px;
+      height: 220px;
+    }
+
+    .body {
+      padding: 28px 24px;
+    }
+
+    h3 {
+      font-size: 40px;
+    }
+  }
+</style>

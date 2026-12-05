@@ -1,0 +1,100 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import Marquee from "../components/Marquee.astro";
+import FeaturedProject from "../components/FeaturedProject.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Stack from "../components/Stack.astro";
+import About from "../components/About.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import { links } from "../data/site";
+import { featuredProject, projects } from "../data/projects";
+---
+
+<BaseLayout>
+  <Nav />
+  <main id="contenu" tabindex="-1">
+    <Hero />
+    <Marquee />
+
+    <section id="projets" class="container projects" aria-labelledby="projects-title">
+      <div class="projects-head" data-reveal>
+        <div class="projects-title">
+          <p class="eyebrow">第01章 — Projets</p>
+          <h2 id="projects-title" class="section-title">Ce que j'ai construit</h2>
+        </div>
+        <a href={links.github} target="_blank" rel="noopener" class="all-link mono">
+          Tout voir sur GitHub ↗<span class="visually-hidden"> (nouvel onglet)</span>
+        </a>
+      </div>
+
+      <div data-reveal>
+        <FeaturedProject project={featuredProject} />
+      </div>
+
+      <ul class="project-grid">
+        {
+          projects.map((project) => (
+            <li data-reveal>
+              <ProjectCard project={project} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <Stack />
+    <About />
+    <Contact />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+
+  .projects {
+    padding-top: 120px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .projects-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .projects-title {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .all-link {
+    font-size: 14px;
+    border-bottom: 1px solid var(--color-border-strong);
+    padding-bottom: 4px;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 20px;
+  }
+
+  @media (max-width: 640px) {
+    .projects {
+      padding-top: 80px;
+      gap: 36px;
+    }
+  }
+</style>

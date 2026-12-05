@@ -1,0 +1,28 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="container footer">
+  <div class="inner mono">
+    <span>© {year} Nolann Seck — fait main avec Astro</span>
+    <span><span lang="ja">ありがとう</span> — merci d'être passé</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-bottom: 60px;
+  }
+
+  .inner {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--color-text-dim);
+  }
+</style>

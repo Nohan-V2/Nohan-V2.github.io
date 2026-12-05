@@ -1,0 +1,121 @@
+---
+import { links, site } from "../data/site";
+---
+
+<section id="contact" class="container contact" aria-labelledby="contact-title">
+  <p class="eyebrow">第04章 — Contact</p>
+  <h2 id="contact-title">On travaille<br />ensemble<span class="accent">?</span></h2>
+
+  <div class="actions" data-reveal>
+    <a href={`mailto:${site.email}`} class="btn btn--primary btn--large">{site.email}</a>
+    <button type="button" class="btn btn--copy mono" data-copy={site.email}>
+      <span data-copy-label aria-live="polite">Copier l'adresse</span>
+    </button>
+  </div>
+
+  <ul class="socials mono" data-reveal>
+    <li>
+      <a href={links.github} target="_blank" rel="noopener me">
+        GitHub ↗<span class="visually-hidden"> (nouvel onglet)</span>
+      </a>
+    </li>
+    <li>
+      <a href={links.linkedin} target="_blank" rel="noopener me">
+        LinkedIn ↗<span class="visually-hidden"> (nouvel onglet)</span>
+      </a>
+    </li>
+    <li>
+      <a href={links.cv} download="CV-Nolann-Seck.pdf" type="application/pdf">CV (PDF) ↗</a>
+    </li>
+  </ul>
+
+</section>
+
+<script is:inline>
+  document.querySelectorAll("[data-copy]").forEach(function (button) {
+    var label = button.querySelector("[data-copy-label]");
+    var initial = label.textContent;
+    var timer;
+    button.addEventListener("click", function () {
+      var done = function () {
+        label.textContent = "Copié ✓";
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          label.textContent = initial;
+        }, 2000);
+      };
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(button.dataset.copy).then(done, done);
+      } else {
+        done();
+      }
+    });
+  });
+</script>
+
+<style>
+  .contact {
+    padding-top: 130px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(52px, 8vw, 116px);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+
+  .accent {
+    color: var(--color-accent);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .btn--large {
+    min-height: 56px;
+    padding: 0 28px;
+    font-size: 17px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .btn--copy {
+    min-height: 56px;
+    padding: 0 24px;
+    font-weight: 500;
+    font-size: 14px;
+    font-family: var(--font-mono);
+  }
+
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    font-size: 15px;
+  }
+
+  .socials a {
+    display: inline-block;
+    padding: 6px 0;
+  }
+
+  @media (max-width: 640px) {
+    .contact {
+      padding-top: 96px;
+    }
+
+    .btn--large {
+      padding: 0 22px;
+      font-size: 16px;
+    }
+  }
+</style>
