@@ -38,7 +38,7 @@ export const featuredProject: FeaturedProject = {
   title: "Valoroulette",
   category: "Jeu vidéo · Web",
   description:
-    "Un tirage au sort d'agents Valorant, filtrable par rôle, avec verrouillage des choix, pour ajouter du challenge et de la variété à chaque partie. Mon projet le plus abouti, en production sur Vercel.",
+    "Un tirage au sort d'agents Valorant, filtrable par rôle, avec verrouillage des choix, pour ajouter du challenge et de la variété à chaque partie. Mon projet le plus abouti, en production sur GitHub Pages.",
   challenge:
     "Le référencement naturel : rendre visible sur Google un petit site face aux gros sites Valorant. Un chantier que je continue d'améliorer.",
   tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "SEO"],
